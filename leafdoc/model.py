@@ -21,7 +21,7 @@ def build_model(nc=27):
 def load_checkpoint(path):
     ck = torch.load(path, map_location='cpu', weights_only=False)
     m = build_model(len(ck['classes']))
-    m.load_state_dict(ck['state_dict'])
+    m.load_state_dict({k: (v.float() if v.is_floating_point() else v) for k, v in ck['state_dict'].items()})   # bobot disimpan setengah presisi
     m.eval()
     return m, ck
 
@@ -37,7 +37,7 @@ def square(img_rgb, size=SIZE):
 
 
 def to_input(sq):
-    t = torch.from_numpy(sq).permute(2, 0, 1).float().unsqueeze(0) / 255.
+    t = torch.from_numpy(np.array(sq)).permute(2, 0, 1).float().unsqueeze(0) / 255.
     return (t - MEAN) / STD
 
 
@@ -46,6 +46,39 @@ def predict(model, ck, sq):
     logits = model(to_input(sq))[0]
     probs = torch.softmax(logits / float(ck.get('temperature', 1.0)), 0).numpy()
     return probs
+
+
+@torch.no_grad()
+def predict_batch(model, ck, sqs):
+    x = torch.cat([to_input(s) for s in sqs])
+    return torch.softmax(model(x) / float(ck.get('temperature', 1.0)), 1).numpy()
+
+
+def quality(sq, orig_hw=None):
+    """Pemeriksaan kualitas foto pada potongan 112 px yang dilihat model. Mengembalikan angka dan penanda."""
+    g = cv2.cvtColor(sq, cv2.COLOR_RGB2GRAY)
+    sharp = float(cv2.Laplacian(g, cv2.CV_64F).var())
+    hsv = cv2.cvtColor(sq, cv2.COLOR_RGB2HSV)
+    mask = (hsv[..., 0] >= 10) & (hsv[..., 0] <= 95) & (hsv[..., 1] >= 40) & (hsv[..., 2] >= 40)
+    leaf = float(mask.mean())
+    bright = float(g[mask].mean()) if leaf >= 0.10 else float(g.mean())   # cahaya diukur pada piksel daun agar latar hitam atau putih tidak menipu
+    over = float((g > 245).mean())
+    res = int(min(orig_hw)) if orig_hw else None
+    return dict(sharp=sharp, bright=bright, over=over, leaf=leaf, res=res)
+
+
+QUAL_THRESH = dict(sharp=40.0, dark=70.0, over=0.20, leaf=0.35, res=200)   # diperbarui oleh make_assets.py dari sebaran uji
+
+
+def quality_flags(q, th=None):
+    th = th or QUAL_THRESH
+    f = {}
+    f['res'] = q['res'] is not None and q['res'] < th['res']
+    f['sharp'] = q['sharp'] < th['sharp']
+    f['dark'] = q['bright'] < th['dark']
+    f['over'] = q['over'] > th['over']
+    f['leaf'] = q['leaf'] < th['leaf']
+    return f
 
 
 def zone(conf, ck):

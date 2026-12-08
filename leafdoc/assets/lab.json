@@ -1,0 +1,26 @@
+[
+ {
+  "file": "Tomato_mosaic_virus.png",
+  "label": "Tomato mosaic virus"
+ },
+ {
+  "file": "Tomato_yellow_curl_virus.png",
+  "label": "Tomato yellow curl virus"
+ },
+ {
+  "file": "Raspberry_healthy.png",
+  "label": "Raspberry healthy"
+ },
+ {
+  "file": "Strawberry_healthy.png",
+  "label": "Strawberry healthy"
+ },
+ {
+  "file": "Tomato_leaf_mold.png",
+  "label": "Tomato leaf mold"
+ },
+ {
+  "file": "Grape_black_rot.png",
+  "label": "Grape black rot"
+ }
+]

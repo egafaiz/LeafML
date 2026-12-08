@@ -1,0 +1,170 @@
+[
+ {
+  "file": "salah_00.jpg",
+  "kind": "salah",
+  "true": "Tomato leaf mold",
+  "pred": "Potato late blight",
+  "conf": 0.964745283126831
+ },
+ {
+  "file": "salah_01.jpg",
+  "kind": "salah",
+  "true": "Corn gray leaf spot",
+  "pred": "Corn blight",
+  "conf": 0.9479790925979614
+ },
+ {
+  "file": "salah_02.jpg",
+  "kind": "salah",
+  "true": "Peach healthy",
+  "pred": "Blueberry healthy",
+  "conf": 0.9429588317871094
+ },
+ {
+  "file": "salah_03.jpg",
+  "kind": "salah",
+  "true": "Raspberry healthy",
+  "pred": "Soybean healthy",
+  "conf": 0.9086278080940247
+ },
+ {
+  "file": "salah_04.jpg",
+  "kind": "salah",
+  "true": "Grape healthy",
+  "pred": "Squash powdery mildew",
+  "conf": 0.8991734981536865
+ },
+ {
+  "file": "salah_05.jpg",
+  "kind": "salah",
+  "true": "Corn gray leaf spot",
+  "pred": "Corn blight",
+  "conf": 0.8876358866691589
+ },
+ {
+  "file": "salah_06.jpg",
+  "kind": "salah",
+  "true": "Blueberry healthy",
+  "pred": "Apple healthy",
+  "conf": 0.871148407459259
+ },
+ {
+  "file": "salah_07.jpg",
+  "kind": "salah",
+  "true": "Potato late blight",
+  "pred": "Blueberry healthy",
+  "conf": 0.8599037528038025
+ },
+ {
+  "file": "salah_08.jpg",
+  "kind": "salah",
+  "true": "Potato early blight",
+  "pred": "Potato late blight",
+  "conf": 0.8125942349433899
+ },
+ {
+  "file": "salah_09.jpg",
+  "kind": "salah",
+  "true": "Tomato bacterial spot",
+  "pred": "Potato late blight",
+  "conf": 0.8072797656059265
+ },
+ {
+  "file": "salah_10.jpg",
+  "kind": "salah",
+  "true": "Tomato mosaic virus",
+  "pred": "Blueberry healthy",
+  "conf": 0.7979897856712341
+ },
+ {
+  "file": "salah_11.jpg",
+  "kind": "salah",
+  "true": "Tomato late blight",
+  "pred": "Potato late blight",
+  "conf": 0.7857029438018799
+ },
+ {
+  "file": "salah_12.jpg",
+  "kind": "salah",
+  "true": "Blueberry healthy",
+  "pred": "Soybean healthy",
+  "conf": 0.7829265594482422
+ },
+ {
+  "file": "salah_13.jpg",
+  "kind": "salah",
+  "true": "Raspberry healthy",
+  "pred": "Soybean healthy",
+  "conf": 0.7645400166511536
+ },
+ {
+  "file": "salah_14.jpg",
+  "kind": "salah",
+  "true": "Tomato bacterial spot",
+  "pred": "Tomato septoria",
+  "conf": 0.758308470249176
+ },
+ {
+  "file": "salah_15.jpg",
+  "kind": "salah",
+  "true": "Corn blight",
+  "pred": "Corn gray leaf spot",
+  "conf": 0.7570464611053467
+ },
+ {
+  "file": "benar_00.jpg",
+  "kind": "benar",
+  "true": "Blueberry healthy",
+  "pred": "Blueberry healthy",
+  "conf": 0.903608500957489
+ },
+ {
+  "file": "benar_01.jpg",
+  "kind": "benar",
+  "true": "Apple healthy",
+  "pred": "Apple healthy",
+  "conf": 0.8404715061187744
+ },
+ {
+  "file": "benar_02.jpg",
+  "kind": "benar",
+  "true": "Squash powdery mildew",
+  "pred": "Squash powdery mildew",
+  "conf": 0.8751196265220642
+ },
+ {
+  "file": "benar_03.jpg",
+  "kind": "benar",
+  "true": "Squash powdery mildew",
+  "pred": "Squash powdery mildew",
+  "conf": 0.8683390617370605
+ },
+ {
+  "file": "benar_04.jpg",
+  "kind": "benar",
+  "true": "Corn rust",
+  "pred": "Corn rust",
+  "conf": 0.9410734176635742
+ },
+ {
+  "file": "benar_05.jpg",
+  "kind": "benar",
+  "true": "Squash powdery mildew",
+  "pred": "Squash powdery mildew",
+  "conf": 0.9210788607597351
+ },
+ {
+  "file": "benar_06.jpg",
+  "kind": "benar",
+  "true": "Blueberry healthy",
+  "pred": "Blueberry healthy",
+  "conf": 0.7734991312026978
+ },
+ {
+  "file": "benar_07.jpg",
+  "kind": "benar",
+  "true": "Corn rust",
+  "pred": "Corn rust",
+  "conf": 0.9143801927566528
+ }
+]
