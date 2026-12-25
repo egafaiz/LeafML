@@ -19,13 +19,13 @@ RES = os.environ.get('LEAF_RES', os.path.join(HERE, 'results'))
 AS = os.path.join(HERE, 'assets')
 
 # ---------------------------------------------------------------- palet
-INK, G1, G2, LINE, PAPER = '#26324A', '#5C6A7E', '#A9B6C6', '#D6E3EC', '#FFFFFF'
-BL, AC, GR, YL = '#3B82C4', '#F0702F', '#3FA34D', '#FFC93C'
+INK, G1, G2, LINE, PAPER = '#14302B', '#4F6560', '#A7B8B1', '#DCE7DF', '#FBF8EF'
+BL, AC, GR, YL = '#12805C', '#FF6B57', '#7BC043', '#F4D03F'
 ZC = {'ok': '#2E8B4A', 'review': '#D08A0F', 'reject': '#D64541'}
 ZS = {'ok': '#EAF7EC', 'review': '#FFF4D6', 'reject': '#FDE9E7'}
 ZL = {'ok': 'Zona OK', 'review': 'Zona tinjau', 'reject': 'Zona tolak'}
 SC = {'s1': 'S1 Asli', 's3': 'S3 + latar', 's4': 'S4 + adaptasi'}
-BANDS = {'sky': '#DDF0FF', 'white': '#FFFFFF', 'mint': '#E6F6D9', 'night': '#1B3B36', 'sand': '#FFF1D2'}
+BANDS = {'sky': '#E3F5D3', 'white': '#FBF8EF', 'mint': '#D9F0E6', 'night': '#0F2F2A', 'sand': '#FFE9C9'}
 NAV = ['Periksa', 'Cara kerja', 'Uji coba', 'Evaluasi', 'Tentang']
 
 st.set_page_config(page_title='Cek Daun', page_icon='🍃', layout='wide', initial_sidebar_state='collapsed')
@@ -36,7 +36,7 @@ def svg_uri(svg):
 
 
 def wave_uri(color):
-    return svg_uri(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 44 C220 96 440 6 720 42 S1200 84 1440 28 L1440 80 L0 80 Z" fill="{color}"/></svg>')
+    return svg_uri(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80 L1440 6 L1440 80 Z" fill="{color}"/></svg>')
 
 
 def scatter_uri():
@@ -53,66 +53,73 @@ def scatter_uri():
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
-html, body, .stApp, [data-testid="stAppViewContainer"], button, input, textarea, select { font-family:'Nunito', system-ui, sans-serif !important; }
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap');
+html, body, .stApp, [data-testid="stAppViewContainer"], button, input, textarea, select { font-family:'Plus Jakarta Sans', system-ui, sans-serif !important; }
+.h1, .h2, .brand, .vd-name, .vd-conf, .big, .zc h4, h1, h2, h3, h4 { font-family:'Sora', 'Plus Jakarta Sans', system-ui, sans-serif !important; }
 .stApp { background:__PAPER__; color:__INK__; overflow-x:hidden; }
 [data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer { display:none !important; }
 [data-testid="stMainBlockContainer"] { max-width:none !important; padding:0 !important; }
 [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap:0; }
 p, li { line-height:1.6; font-weight:600; }
-h1,h2,h3,h4 { color:__INK__; font-weight:900; letter-spacing:-.01em; }
+h1,h2,h3,h4 { color:__INK__; font-weight:800; letter-spacing:-.01em; }
 /* pita warna penuh lebar */
 [class*="st-key-b_"] { position:relative; padding:2.4rem max(1.25rem, calc((100% - 1120px)/2)) 5.6rem; }
 [class*="st-key-b_"][class*="_none_"] { padding-bottom:2.6rem; }
 __BANDS__
+[class*="st-key-b_sky_"] { background-image:radial-gradient(circle at 88% 8%, rgba(182,224,74,.55) 0, transparent 38%), radial-gradient(circle at 6% 92%, rgba(93,187,149,.35) 0, transparent 40%); }
 /* bilah atas */
-.st-key-topbar { background:#fff; padding:.65rem max(1.25rem, calc((100% - 1120px)/2)); border-bottom:2px solid __LINE__; position:sticky; top:0; z-index:60; }
-.brand { display:flex; align-items:center; gap:.55rem; font-weight:900; font-size:28px; letter-spacing:-.02em; line-height:1; }
-.brand b { color:#2E7D3A; } .brand i { font-style:normal; color:__AC__; }
+.st-key-topbar { background:rgba(251,248,239,.82); backdrop-filter:blur(12px); padding:.6rem max(1.25rem, calc((100% - 1120px)/2)); border-bottom:1px solid __LINE__; position:sticky; top:0; z-index:60; }
+.brand { display:flex; align-items:center; gap:.55rem; font-weight:800; font-size:28px; letter-spacing:-.02em; line-height:1; }
+.brand b { color:#12805C; } .brand i { font-style:normal; color:__AC__; }
 .st-key-topbar [data-testid^="stBaseButton-segmented_control"] { font-size:13px !important; letter-spacing:.04em; text-transform:uppercase; padding:.4rem .95rem !important; }
-.st-key-topbar [data-testid="stBaseButton-segmented_controlActive"] { background:__AC__ !important; color:#fff !important; border-color:#B84A12 !important; box-shadow:0 3px 0 #B84A12 !important; }
+.st-key-topbar [data-testid="stBaseButton-segmented_controlActive"] { background:__BL__ !important; color:#fff !important; border-color:__BL__ !important; box-shadow:0 6px 14px rgba(18,128,92,.35) !important; }
+.st-key-topbar [data-testid="stBaseButton-segmented_controlActive"] p { color:#fff !important; }
 .st-key-nav { display:flex; justify-content:flex-end; }
 /* teks */
-.eyebrow { display:inline-block; background:#fff; border:2px solid __LINE__; border-radius:999px; padding:.2rem .85rem; font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:__G1__; margin-bottom:1rem; }
-.h1 { font-size:clamp(34px,4.6vw,54px); line-height:1.07; font-weight:900; letter-spacing:-.02em; margin:0 0 .9rem 0; color:__INK__; }
+.eyebrow { display:inline-block; background:rgba(255,255,255,.75); border:1px solid rgba(20,48,43,.12); border-radius:999px; padding:.2rem .85rem; font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:__G1__; margin-bottom:1rem; }
+.h1 { font-size:clamp(34px,4.6vw,54px); line-height:1.07; font-weight:800; letter-spacing:-.02em; margin:0 0 .9rem 0; color:__INK__; }
 .h1 em { font-style:normal; color:__AC__; }
-.h2 { font-size:clamp(28px,3.4vw,40px); line-height:1.12; font-weight:900; letter-spacing:-.015em; margin:0 0 .8rem 0; }
+.h2 { font-size:clamp(28px,3.4vw,40px); line-height:1.12; font-weight:800; letter-spacing:-.015em; margin:0 0 .8rem 0; }
 .lede { font-size:19px; color:__G1__; max-width:36em; margin:0 0 1.4rem 0; }
-.label { font-size:13px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:__G1__; margin:0 0 .55rem 0; }
+.label { font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:__G1__; margin:0 0 .55rem 0; }
 .small { font-size:14.5px; color:__G1__; }
 .rule { border:0; border-top:2px solid __LINE__; margin:1.6rem 0; }
-.note { background:#F2F8FD; border:2px solid __LINE__; border-radius:18px; padding:.8rem 1.1rem; color:__G1__; font-size:15.5px; margin:1rem 0; }
-.card { background:#fff; border:3px solid __LINE__; border-radius:26px; padding:1.2rem 1.4rem; box-shadow:0 7px 0 __LINE__; }
+.note { background:#F1FAF4; border:1px solid __LINE__; border-radius:18px; padding:.8rem 1.1rem; color:__G1__; font-size:15.5px; margin:1rem 0; }
+.card { background:#fff; border:1px solid __LINE__; border-radius:28px; padding:1.3rem 1.5rem; box-shadow:0 16px 36px rgba(20,48,43,.10); }
 .pill { display:inline-block; border-radius:999px; padding:.15rem .75rem; font-weight:800; font-size:13px; background:#fff; border:2px solid __LINE__; }
-/* maskot */
-.mascot { position:relative; max-width:460px; margin:0 auto; padding-top:78px; }
-.mascot svg { width:100%; height:auto; display:block; filter:drop-shadow(0 10px 0 rgba(60,120,170,.10)); }
-.bubble { position:absolute; top:0; left:2%; right:14%; background:#fff; border:3px solid __LINE__; border-radius:24px; padding:.8rem 1.1rem; font-weight:900; font-size:17px; line-height:1.3; color:__INK__; }
-.bubble::after { content:''; position:absolute; left:46px; bottom:-14px; width:22px; height:22px; background:#fff; border-right:3px solid __LINE__; border-bottom:3px solid __LINE__; transform:rotate(45deg); }
+/* pemindai */
+.scan { max-width:430px; margin:0 auto; }
+.scan-frame { border-radius:40px; box-shadow:0 30px 60px rgba(15,47,42,.28); transform:rotate(-2deg); }
+.scan-frame svg { width:100%; height:auto; display:block; }
+.scan-chip { display:flex; flex-wrap:wrap; align-items:center; gap:.2rem .6rem; background:#fff; border-radius:22px; padding:.75rem 1.1rem; margin:-1.4rem 0 0 1.2rem; position:relative; box-shadow:0 14px 30px rgba(15,47,42,.16); border-left:7px solid var(--c); }
+.scan-chip i { width:11px; height:11px; border-radius:50%; background:var(--c); box-shadow:0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent); }
+.scan-chip b { font-size:15px; font-weight:800; color:var(--c); letter-spacing:.02em; }
+.scan-chip span { flex-basis:100%; font-size:14.5px; font-weight:600; color:__G1__; line-height:1.35; }
 /* kotak input */
-.st-key-inbox { background:#fff; border:3px solid #C9DDEC; border-radius:28px; padding:1.1rem 1.3rem 1.4rem; box-shadow:0 8px 0 #B9D1E4; }
+.st-key-inbox { background:#fff; border:1px solid #fff; border-radius:30px; padding:1.2rem 1.4rem 1.4rem; box-shadow:0 24px 50px rgba(18,128,92,.18); }
 /* chip dan tombol */
 [data-testid="stButtonGroup"] { gap:.5rem; flex-wrap:wrap; }
-[data-testid^="stBaseButton-segmented_control"] { border-radius:999px !important; border:2px solid __LINE__ !important; background:#fff !important; color:__INK__ !important; font-weight:800 !important; padding:.35rem 1rem !important; box-shadow:0 3px 0 __LINE__; min-height:2.5rem; }
+[data-testid^="stBaseButton-segmented_control"] { border-radius:999px !important; border:1px solid __LINE__ !important; background:#fff !important; color:__INK__ !important; font-weight:700 !important; padding:.35rem 1rem !important; box-shadow:0 2px 6px rgba(20,48,43,.06); min-height:2.5rem; }
 [data-testid^="stBaseButton-segmented_control"] p { font-weight:800 !important; }
-[data-testid="stBaseButton-segmented_controlActive"] { background:#FFEBDD !important; border-color:__AC__ !important; color:#B84A12 !important; box-shadow:0 3px 0 __AC__ !important; }
-.stButton > button, .stDownloadButton > button { border-radius:999px; border:2.5px solid __INK__; background:#fff; color:__INK__; font-weight:900; padding:.45rem 1.3rem; box-shadow:0 4px 0 __INK__; transition:transform .08s; }
-.stButton > button:hover, .stDownloadButton > button:hover { transform:translateY(-2px); border-color:__INK__; color:__INK__; background:#FFF7E6; }
-.stButton > button:active { transform:translateY(3px); box-shadow:0 1px 0 __INK__; }
-[data-testid="stFileUploader"] section { background:#F2FAEE; border:2.5px dashed #8FCB7B; border-radius:20px; }
+[data-testid="stBaseButton-segmented_controlActive"] { background:#DDF3E8 !important; border-color:__BL__ !important; color:#0B5E43 !important; box-shadow:none !important; }
+.stButton > button, .stDownloadButton > button { border-radius:999px; border:0; background:linear-gradient(135deg,#12805C,#2BAA7B); color:#fff; font-weight:700; padding:.5rem 1.4rem; box-shadow:0 8px 18px rgba(18,128,92,.30); transition:transform .12s, box-shadow .12s; }
+.stButton > button p, .stDownloadButton > button p { color:#fff !important; font-weight:700; }
+.stButton > button:hover, .stDownloadButton > button:hover { transform:translateY(-2px); color:#fff; border:0; box-shadow:0 12px 24px rgba(18,128,92,.38); }
+.stButton > button:active { transform:translateY(1px); }
+[data-testid="stFileUploader"] section { background:#F1FAF4; border:2px dashed #5DBB95; border-radius:22px; }
 [data-testid="stFileUploader"] section button { border-radius:999px; font-weight:800; }
 [data-testid="stImage"] img { border-radius:20px; }
-[data-testid="stExpander"] { border:3px solid __LINE__; border-radius:20px; background:#fff; }
+[data-testid="stExpander"] { border:1px solid __LINE__; border-radius:20px; background:#fff; }
 [data-testid="stExpander"] summary p { font-weight:800; }
 [data-testid="stAlert"] { border-radius:18px; }
 [data-testid="stDataFrame"] { border-radius:16px; overflow:hidden; }
 /* keputusan */
-.vd { background:var(--zs); border:3px solid var(--zc); border-radius:26px; padding:1.3rem 1.5rem 1.3rem; box-shadow:0 7px 0 var(--zc); }
+.vd { background:var(--zs); border:2px solid var(--zc); border-radius:28px; padding:1.3rem 1.5rem 1.3rem; box-shadow:0 16px 36px rgba(20,48,43,.10); }
 .vd-top { display:flex; justify-content:space-between; align-items:center; }
-.vd-tag { display:inline-flex; align-items:center; gap:.45rem; background:var(--zc); color:#fff; border-radius:999px; padding:.2rem .85rem .2rem .5rem; font-size:13px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; }
+.vd-tag { display:inline-flex; align-items:center; gap:.45rem; background:var(--zc); color:#fff; border-radius:999px; padding:.2rem .85rem .2rem .5rem; font-size:13px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
 .vd-tag svg { width:20px; height:20px; }
-.vd-conf { font-size:42px; font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1; color:var(--zc); }
-.vd-name { font-size:30px; font-weight:900; letter-spacing:-.02em; margin:.5rem 0 1.1rem 0; line-height:1.1; }
+.vd-conf { font-size:42px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1; color:var(--zc); }
+.vd-name { font-size:30px; font-weight:800; letter-spacing:-.02em; margin:.5rem 0 1.1rem 0; line-height:1.1; }
 .meter { position:relative; display:flex; height:14px; border-radius:999px; overflow:visible; background:#fff; border:2px solid #fff; }
 .meter .seg { height:100%; }
 .meter .rj { background:#F2A9A3; border-radius:999px 0 0 999px; } .meter .rv { background:#F6D77E; } .meter .ok { background:#9FD7AA; border-radius:0 999px 999px 0; }
@@ -124,48 +131,48 @@ __BANDS__
 /* kualitas foto */
 .q { display:grid; grid-template-columns:1fr; gap:.4rem; margin-top:.4rem; }
 .q div.r { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.5rem .9rem; background:#fff; border:2px solid __LINE__; border-radius:14px; font-size:14.5px; }
-.q .k { font-weight:900; } .q .v { color:__G1__; text-align:right; font-weight:700; }
+.q .k { font-weight:800; } .q .v { color:__G1__; text-align:right; font-weight:700; }
 .q .bad { border-color:#F2B8B3; background:#FFF6F5; } .q .bad .v { color:__ZR__; font-weight:800; } .q .good .v { color:__ZO__; }
 /* angka besar */
-.big { font-size:46px; font-weight:900; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums; color:__BL__; }
+.big { font-size:46px; font-weight:800; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums; color:__BL__; }
 .big.ac { color:__AC__; }
 .bigl { font-size:14.5px; color:__G1__; margin-top:.35rem; font-weight:700; }
 /* tabel tukar latar */
 .sw { display:grid; grid-template-columns:96px repeat(7, minmax(0,1fr)); gap:8px; align-items:stretch; font-size:12.5px; }
-.sw .h { font-weight:900; color:__G1__; align-self:center; }
+.sw .h { font-weight:800; color:__G1__; align-self:center; }
 .sw img { width:100%; border-radius:12px; display:block; }
 .sw .c { padding:.4rem .5rem; background:#fff; border:2px solid __LINE__; border-left:6px solid var(--zc); border-radius:12px; line-height:1.25; font-variant-numeric:tabular-nums; }
 .sw .c b { display:block; font-size:12.5px; }
 .sw .cap { text-align:center; color:__G1__; font-size:12px; font-weight:700; }
 /* galeri */
 .gc { font-size:13.5px; line-height:1.35; margin:.35rem 0 1rem 0; font-weight:700; }
-.gc b { font-weight:900; } .gc .m { color:__G1__; }
+.gc b { font-weight:800; } .gc .m { color:__G1__; }
 /* kartu zona */
-.zc { background:#fff; border:3px solid var(--zc); border-radius:26px; padding:1.2rem 1.3rem; box-shadow:0 7px 0 var(--zc); height:100%; }
+.zc { background:#fff; border:1px solid __LINE__; border-top:6px solid var(--zc); border-radius:24px; padding:1.2rem 1.3rem; box-shadow:0 16px 36px rgba(20,48,43,.10); height:100%; }
 .zc .ic { width:54px; height:54px; border-radius:18px; background:var(--zs); display:flex; align-items:center; justify-content:center; margin-bottom:.7rem; }
 .zc .ic svg { width:32px; height:32px; }
 .zc h4 { margin:0 0 .3rem 0; font-size:21px; color:var(--zc); }
 .zc p { margin:0; font-size:15.5px; color:__G1__; }
-.zc .th { font-size:13px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; color:__INK__; margin-bottom:.4rem; }
+.zc .th { font-size:13px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:__INK__; margin-bottom:.4rem; }
 .zrow { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.2rem; }
 @media (max-width:760px) { .zrow { grid-template-columns:1fr; } .sw { min-width:820px; } }
 /* cara kerja */
 .pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-.polar { background:#fff; border:3px solid __LINE__; border-radius:20px; padding:.6rem .6rem .8rem; box-shadow:0 6px 0 __LINE__; text-align:center; }
+.polar { background:#fff; border:1px solid __LINE__; border-radius:22px; padding:.6rem .6rem .8rem; box-shadow:0 10px 24px rgba(20,48,43,.08); text-align:center; }
 .polar img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:14px; display:block; }
-.polar span { display:block; font-weight:900; margin-top:.5rem; font-size:14.5px; }
+.polar span { display:block; font-weight:800; margin-top:.5rem; font-size:14.5px; }
 .polar small { color:__G1__; font-weight:700; }
 .steps { display:flex; flex-direction:column; gap:.7rem; }
 .step { display:grid; grid-template-columns:44px 1fr 64px; gap:.8rem; align-items:center; }
-.step .n { width:44px; height:44px; border-radius:14px; background:var(--c); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:15px; }
-.step .t { font-weight:900; font-size:15.5px; } .step .t small { display:block; color:__G1__; font-weight:700; font-size:13px; }
-.step .bar { height:12px; background:#E8F0F6; border-radius:999px; margin-top:.35rem; overflow:hidden; } .step .bar i { display:block; height:100%; background:var(--c); border-radius:999px; }
-.step .v { font-weight:900; text-align:right; font-variant-numeric:tabular-nums; font-size:17px; }
-.dark-card { background:rgba(255,255,255,.08); border:3px solid rgba(255,255,255,.22); border-radius:26px; padding:1.3rem 1.5rem; }
-.on-dark .h2 { color:#fff; } .on-dark .h2 em { font-style:normal; color:__YL__; } .on-dark p { color:#CFE6DA; font-size:18px; }
+.step .n { width:44px; height:44px; border-radius:14px; background:var(--c); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px; }
+.step .t { font-weight:800; font-size:15.5px; } .step .t small { display:block; color:__G1__; font-weight:700; font-size:13px; }
+.step .bar { height:12px; background:#E4EFE8; border-radius:999px; margin-top:.35rem; overflow:hidden; } .step .bar i { display:block; height:100%; background:var(--c); border-radius:999px; }
+.step .v { font-weight:800; text-align:right; font-variant-numeric:tabular-nums; font-size:17px; }
+.dark-card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-radius:26px; padding:1.3rem 1.5rem; }
+.on-dark .h2 { color:#fff; } .on-dark .h2 em { font-style:normal; color:__YL__; } .on-dark p { color:#CDE8DC; font-size:18px; }
 .on-dark .meter { background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.15); }
-.on-dark .meter-l, .dark-card .meter-l { color:#CFE6DA; }
-.footer { color:#CFE6DA; font-size:14.5px; font-weight:700; }
+.on-dark .meter-l, .dark-card .meter-l { color:#CDE8DC; }
+.footer { color:#CDE8DC; font-size:14.5px; font-weight:700; }
 .footer a { color:__YL__; }
 </style>
 """
@@ -178,7 +185,7 @@ def band_css():
             sel = f'[class*="st-key-b_{bg}_{nxt}_"]'
             out.append(f'{sel} {{ background:{hexbg}; }}')
             if nxt != 'none':
-                out.append(f'{sel}::after {{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:64px; background:url("{wave_uri(BANDS[nxt])}") center bottom/100% 100% no-repeat; pointer-events:none; }}')
+                out.append(f'{sel}::after {{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:56px; background:url("{wave_uri(BANDS[nxt])}") center bottom/100% 100% no-repeat; pointer-events:none; }}')
     return '\n'.join(out)
 
 
@@ -262,12 +269,12 @@ def img_uri(path, w=360):
 
 
 # ---------------------------------------------------------------- gaya grafik
-CH = '#2F6FB5'
-CHS = ['#B7D3EE', '#6FA8DC', CH]
+CH = '#12805C'
+CHS = ['#BFE3D2', '#5DBB95', CH]
 
 
 def style(ch, h=None):
-    ch = ch.configure(background='transparent', font='Nunito')
+    ch = ch.configure(background='transparent', font='Plus Jakarta Sans')
     ch = ch.configure_view(stroke=None)
     ch = ch.configure_bar(cornerRadiusEnd=6)
     ch = ch.configure_axis(labelColor=G1, titleColor=G1, labelFontSize=12.5, titleFontSize=12.5, titleFontWeight='bold', labelFontWeight=600,
@@ -295,40 +302,31 @@ def leaf_logo(px=40):
             '<circle cx="33" cy="31" r="9" fill="#DDF0FF" fill-opacity=".85" stroke="#2F5D8A" stroke-width="3.2"/><path d="M39.500 37.500 L45 43" stroke="#8B5A2B" stroke-width="4.500" stroke-linecap="round"/></svg>')
 
 
-def mascot_html(mood='hi', text='Halo! Daun apa yang mau dicek hari ini?'):
-    if mood == 'ok':
-        mouth = '<path d="M186 228 Q215 262 244 228 Z" fill="#7A2E2E"/><path d="M200 242 Q215 252 230 242" fill="#FF8A8A"/>'
-        brows = ''
-        extra = ''
-    elif mood == 'review':
-        mouth = '<path d="M194 236 Q215 230 236 238" stroke="#3B2A2A" stroke-width="6" stroke-linecap="round" fill="none"/>'
-        brows = '<path d="M156 148 Q178 134 202 146" stroke="#3B2A2A" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M230 140 Q252 130 274 142" stroke="#3B2A2A" stroke-width="6" stroke-linecap="round" fill="none"/>'
-        extra = ''
-    elif mood == 'reject':
-        mouth = '<path d="M192 246 Q215 222 238 246" stroke="#3B2A2A" stroke-width="6" stroke-linecap="round" fill="none"/>'
-        brows = '<path d="M158 142 Q180 152 204 146" stroke="#3B2A2A" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M228 146 Q250 152 272 142" stroke="#3B2A2A" stroke-width="6" stroke-linecap="round" fill="none"/>'
-        extra = '<path d="M300 150 C292 168 290 178 300 184 C310 178 308 168 300 150Z" fill="#7FC4F0"/>'
-    else:
-        mouth = '<path d="M190 228 Q215 254 240 228" stroke="#3B2A2A" stroke-width="6" stroke-linecap="round" fill="none"/>'
-        brows = ''
-        extra = ''
-    svg = f"""<svg viewBox="0 -24 440 408" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BD36A"/><stop offset="1" stop-color="#3FA34D"/></linearGradient></defs>
-<ellipse cx="215" cy="356" rx="128" ry="14" fill="#9CC7E6" opacity=".6"/>
-<ellipse cx="170" cy="340" rx="27" ry="12" fill="#F28C38"/><ellipse cx="262" cy="340" rx="27" ry="12" fill="#F28C38"/>
-<path d="M215 62 C215 44 214 30 212 18" stroke="#2F7D3B" stroke-width="8" stroke-linecap="round" fill="none"/>
-<path d="M212 26 C190 4 160 10 154 28 C176 40 200 38 212 26Z" fill="#5BBF5E"/><path d="M214 22 C228 -4 262 -6 272 12 C254 28 230 30 214 22Z" fill="#8AD35F"/>
-<path d="M215 52 C318 88 366 180 338 258 C320 316 264 340 215 340 C166 340 110 316 92 258 C64 180 112 88 215 52Z" fill="url(#lg)"/>
-<path d="M215 300 L215 330 M215 296 C250 282 290 274 322 244 M215 296 C180 282 140 274 108 244 M215 262 C240 252 268 246 296 224 M215 262 C190 252 162 246 134 224" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".32"/>
-<path d="M130 120 C150 90 180 74 205 70" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".35"/>
-<ellipse cx="148" cy="214" rx="22" ry="14" fill="#FFB199" opacity=".9"/><ellipse cx="282" cy="214" rx="22" ry="14" fill="#FFB199" opacity=".9"/>
-<circle cx="178" cy="182" r="25" fill="#fff"/><circle cx="252" cy="182" r="25" fill="#fff"/>
-<circle cx="182" cy="186" r="12" fill="#2B2438"/><circle cx="256" cy="186" r="12" fill="#2B2438"/><circle cx="186" cy="181" r="4.500" fill="#fff"/><circle cx="260" cy="181" r="4.500" fill="#fff"/>
-{brows}{mouth}{extra}
-<circle cx="340" cy="212" r="47" fill="#DDF0FF" fill-opacity=".62" stroke="#2F5D8A" stroke-width="10"/><path d="M330 192 C336 186 346 184 354 188" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
-<path d="M372 246 L408 288" stroke="#8B5A2B" stroke-width="14" stroke-linecap="round"/><circle cx="392" cy="268" r="11" fill="#4DBA55"/>
-</svg>"""
-    return f'<div class="mascot"><div class="bubble">{html.escape(text)}</div>{svg}</div>'
+def mascot_html(mood='hi', text='Siap memindai. Unggah satu foto daun.'):
+    """Ilustrasi pemindai daun: daun dalam bingkai bidik, garis pindai bergerak, dan lencana status."""
+    col = {'hi': '#12805C', 'ok': ZC['ok'], 'review': ZC['review'], 'reject': ZC['reject']}[mood]
+    label = {'hi': 'Siap memindai', 'ok': 'Zona OK', 'review': 'Zona tinjau', 'reject': 'Zona tolak'}[mood]
+    svg = """<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BDB6A"/><stop offset="1" stop-color="#1E9A62"/></linearGradient>
+<linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="cp"><rect x="40" y="40" width="320" height="320" rx="36"/></clipPath></defs>
+<rect x="40" y="40" width="320" height="320" rx="36" fill="#0F2F2A"/>
+<g clip-path="url(#cp)">
+<circle cx="330" cy="70" r="120" fill="#16473E"/><circle cx="70" cy="360" r="110" fill="#123B33"/>
+<g transform="rotate(-24 200 205)">
+<path d="M200 62 C292 104 318 196 286 262 C262 312 226 336 200 348 C174 336 138 312 114 262 C82 196 108 104 200 62Z" fill="url(#lf)"/>
+<path d="M200 70 L200 350" stroke="#E9FBD8" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+<path d="M200 130 L252 104 M200 170 L266 138 M200 214 L272 180 M200 130 L148 104 M200 170 L134 138 M200 214 L128 180 M200 258 L252 232 M200 258 L148 232" stroke="#E9FBD8" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+<circle cx="238" cy="196" r="22" fill="#B7791F" opacity=".9"/><circle cx="238" cy="196" r="31" fill="none" stroke="#F4D03F" stroke-width="5" opacity=".9"/>
+<circle cx="158" cy="236" r="14" fill="#B7791F" opacity=".9"/><circle cx="158" cy="236" r="21" fill="none" stroke="#F4D03F" stroke-width="4" opacity=".9"/>
+<circle cx="222" cy="272" r="9" fill="#8A4B12" opacity=".85"/>
+</g>
+<rect x="40" y="0" width="320" height="70" fill="url(#sc)" opacity=".55"><animateTransform attributeName="transform" type="translate" values="0 20; 0 300; 0 20" dur="3.6s" repeatCount="indefinite"/></rect>
+</g>
+<g stroke="COL" stroke-width="9" stroke-linecap="round" fill="none"><path d="M40 92 V76 Q40 40 76 40 H92"/><path d="M308 40 H324 Q360 40 360 76 V92"/><path d="M360 308 V324 Q360 360 324 360 H308"/><path d="M92 360 H76 Q40 360 40 324 V308"/></g>
+</svg>""".replace('COL', col if mood != 'hi' else '#B6E04A')
+    return (f'<div class="scan"><div class="scan-frame">{svg}</div>'
+            f'<div class="scan-chip" style="--c:{col}"><i></i><b>{label}</b><span>{html.escape(text)}</span></div></div>')
 
 
 # ---------------------------------------------------------------- komponen
@@ -519,8 +517,8 @@ if page == 'Periksa':
             order = np.argsort(-probs)[:3]
             top, conf = int(order[0]), float(probs[order[0]])
             z = M.zone(conf, ck)
-            mood = {'ok': ('ok', 'Aku cukup yakin! Tapi cek lagi dengan gejalanya ya.'), 'review': ('review', 'Hmm, aku masih ragu. Tanyakan ke ahli ya.'),
-                    'reject': ('reject', 'Maaf, aku belum bisa memastikan daun ini.')}[z]
+            mood = {'ok': ('ok', 'Cukup yakin. Cocokkan dengan gejala di daun.'), 'review': ('review', 'Masih ragu. Minta ahli memeriksa langsung.'),
+                    'reject': ('reject', 'Belum bisa dipastikan. Foto ulang atau tanya ahli.')}[z]
             mascot_ph.markdown(mascot_html(*mood), unsafe_allow_html=True)
             with left:
                 st.markdown('<div class="label">Foto kamu</div>', unsafe_allow_html=True)
@@ -599,23 +597,23 @@ elif page == 'Cara kerja':
                         f'<div style="display:flex;gap:2rem;margin-top:1.1rem"><div><div class="big">0,93</div><div class="bigl">macro-F1 di foto lab (model S1, seed 42)</div></div>'
                         f'<div><div class="big ac">0,08</div><div class="bigl">macro-F1 di foto lapangan (model S1, seed 42)</div></div></div></div>', unsafe_allow_html=True)
         with c2:
-            st.markdown('<h2 class="h2" style="color:#2F6FB5">belajar di meja lab, diuji di kebun</h2><p class="lede">Model dilatih dari foto PlantVillage yang berlatar polos, lalu diuji pada foto PlantDoc dari lapangan. Skornya jatuh jauh, dan itulah masalah yang diteliti di sini.</p>', unsafe_allow_html=True)
+            st.markdown('<h2 class="h2" style="color:#12805C">belajar di meja lab, diuji di kebun</h2><p class="lede">Model dilatih dari foto PlantVillage yang berlatar polos, lalu diuji pada foto PlantDoc dari lapangan. Skornya jatuh jauh, dan itulah masalah yang diteliti di sini.</p>', unsafe_allow_html=True)
     with band('mint', 'night'):
         c1, c2 = st.columns([5, 6], gap='large', vertical_alignment='center')
         with c1:
-            st.markdown('<h2 class="h2" style="color:#2E7D3A">empat cara latihan, satu yang paling berhasil</h2><p class="lede">Augmentasi dan latar buatan hanya menaikkan skor sedikit. Lompatan besar baru terjadi ketika model melihat foto lapangan sungguhan.</p>', unsafe_allow_html=True)
+            st.markdown('<h2 class="h2" style="color:#12805C">empat cara latihan, satu yang paling berhasil</h2><p class="lede">Augmentasi dan latar buatan hanya menaikkan skor sedikit. Lompatan besar baru terjadi ketika model melihat foto lapangan sungguhan.</p>', unsafe_allow_html=True)
         with c2:
-            rows = [('S1', 'Foto laboratorium apa adanya', .101, BL), ('S2', 'Augmentasi standar', .147, '#6FA8DC'), ('S3', 'Augmentasi + latar buatan', .178, GR), ('S4', 'Adaptasi dengan foto lapangan', .455, AC)]
+            rows = [('S1', 'Foto laboratorium apa adanya', .101, BL), ('S2', 'Augmentasi standar', .147, '#5DBB95'), ('S3', 'Augmentasi + latar buatan', .178, GR), ('S4', 'Adaptasi dengan foto lapangan', .455, AC)]
             st.markdown('<div class="card"><div class="label">macro-F1 uji lapangan, M3, rata-rata 3 seed</div><div class="steps">' + ''.join(
                 f'<div class="step" style="--c:{c}"><div class="n">{k}</div><div class="t">{t}<div class="bar"><i style="width:{v / .5 * 100:.0f}%"></i></div></div><div class="v">{num(v)}</div></div>' for k, t, v, c in rows) + '</div></div>', unsafe_allow_html=True)
     with band('night', 'sand'):
         c1, c2 = st.columns([5, 6], gap='large', vertical_alignment='center')
         with c1:
             zl, zh = ck['t_reject'], ck['t_ok']
-            st.markdown(f'<div class="dark-card"><div class="label" style="color:#CFE6DA">Skala keyakinan model</div>'
+            st.markdown(f'<div class="dark-card"><div class="label" style="color:#CDE8DC">Skala keyakinan model</div>'
                         f'<div class="meter" style="margin-top:2.2rem"><div class="seg rj" style="width:{zl * 100}%"></div><div class="seg rv" style="width:{(zh - zl) * 100}%"></div><div class="seg ok" style="width:{(1 - zh) * 100}%"></div></div>'
                         f'<div class="meter-l"><span style="left:0%;transform:none">0%</span><span style="left:{zl * 100}%">{pct(zl)}</span><span style="left:{zh * 100}%">{pct(zh)}</span><span style="left:100%;transform:translateX(-100%)">100%</span></div>'
-                        f'<div style="display:flex;justify-content:space-between;font-weight:900;font-size:14px;margin-top:.2rem"><span style="color:#F2A9A3">tolak</span><span style="color:#F6D77E">tinjau</span><span style="color:#9FD7AA">terima</span></div></div>', unsafe_allow_html=True)
+                        f'<div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-top:.2rem"><span style="color:#F2A9A3">tolak</span><span style="color:#F6D77E">tinjau</span><span style="color:#9FD7AA">terima</span></div></div>', unsafe_allow_html=True)
         with c2:
             st.markdown('<div class="on-dark"><h2 class="h2">model yang tahu kapan <em>harus ragu</em></h2><p>Angka keyakinan dikalibrasi dengan temperature scaling, lalu dibagi tiga zona. Foto yang keyakinannya rendah tidak dipaksa menjadi jawaban: diserahkan ke ahli.</p></div>', unsafe_allow_html=True)
     with band('sand', 'night'):
@@ -753,7 +751,7 @@ elif page == 'Evaluasi':
                 if META:
                     for s in ('s1', 's3', 's4'):
                         if s in META['f1']:
-                            st.markdown(f'<div class="q"><div class="r good"><span class="k">{SC[s]}</span><span class="v" style="font-weight:900;color:{INK}">{num(META["f1"][s])}</span></div></div>', unsafe_allow_html=True)
+                            st.markdown(f'<div class="q"><div class="r good"><span class="k">{SC[s]}</span><span class="v" style="font-weight:800;color:{INK}">{num(META["f1"][s])}</span></div></div>', unsafe_allow_html=True)
                 st.caption('Satu seed (42), hanya M3, masukan 112 px. Angka ini tidak sama dengan rata-rata 3 seed di laporan, tetapi urutan S1 < S3 < S4 sama.')
         elif sec == 'Ambang keputusan':
             if EV is None:
@@ -846,7 +844,7 @@ elif page == 'Evaluasi':
                 for i, g in enumerate(wrong[:n_show]):
                     with cols[i % 4]:
                         st.image(os.path.join(AS, 'gallery', g['file']), width='stretch')
-                        st.markdown(f'<div class="gc"><b>{html.escape(g["true"])}</b><br><span class="m">ditebak</span> {html.escape(g["pred"])}<br><span style="color:{ZC["reject"]};font-weight:900">{pct(g["conf"])} yakin</span></div>', unsafe_allow_html=True)
+                        st.markdown(f'<div class="gc"><b>{html.escape(g["true"])}</b><br><span class="m">ditebak</span> {html.escape(g["pred"])}<br><span style="color:{ZC["reject"]};font-weight:800">{pct(g["conf"])} yakin</span></div>', unsafe_allow_html=True)
                 if META and META.get('pairs'):
                     st.markdown('<hr class="rule"><div class="label">Pasangan kelas yang paling sering tertukar</div>', unsafe_allow_html=True)
                     d = pd.DataFrame(META['pairs']); d['pasangan'] = d.true + '  →  ' + d.pred
@@ -860,7 +858,7 @@ elif page == 'Evaluasi':
                         for i, g in enumerate(ok_):
                             with cols[i % 4]:
                                 st.image(os.path.join(AS, 'gallery', g['file']), width='stretch')
-                                st.markdown(f'<div class="gc"><b>{html.escape(g["true"])}</b><br><span style="color:{ZC["ok"]};font-weight:900">{pct(g["conf"])} yakin</span></div>', unsafe_allow_html=True)
+                                st.markdown(f'<div class="gc"><b>{html.escape(g["true"])}</b><br><span style="color:{ZC["ok"]};font-weight:800">{pct(g["conf"])} yakin</span></div>', unsafe_allow_html=True)
         else:
             st.markdown('<div class="label">Konteks: jurnal acuan</div>', unsafe_allow_html=True)
             d = pd.DataFrame([dict(sumber='Xiang dkk. (2026), ResNet-50, 21 kelas', f1=.2853, k='a'), dict(sumber='Penelitian ini, M3 S4, 27 kelas', f1=.455, k='b')])
